@@ -10,11 +10,15 @@
     <h1>Conversor de monedas Nacional</h1>
     <div class="card">
         <label>Pesos CLP
-            <input type="text">
+            <input type="text" class="amount" placeholder="Ingrese monto en CLP">
         </label>
         <label> Moneda a convertir
-            <select></select>
+            <select class="currSelect">
+                <option value="dolar">Dolar</option>
+                <option value="euro">Euro</option>
+            </select>
         </label>
+        <button class="btn">Enviar</button>
         <div class="out"></div>
     </div>
     <script src="./assets/js/index.js"></script>
