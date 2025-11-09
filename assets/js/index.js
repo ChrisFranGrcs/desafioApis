@@ -1,3 +1,14 @@
+let usdFormat = new Intl.NumberFormat(
+    "en-US",
+    {style: "currency",
+    currency: "USD"}
+);
+const euroFormat = new Intl.NumberFormat(
+    "es-Es",
+    {   style: "currency",
+        currency: "EUR"
+    }
+);
 const btn = document.querySelector(".btn");
 btn.addEventListener("click",render);
 
@@ -17,13 +28,35 @@ async function render() {
     if( !isNaN(inAmount.value) && inAmount.value > 0) {
         if(currSelect.value === "dolar") {
             const dolar = await getCurrency("dolar");
-            total = inAmount.value / dolar[0].valor;
+            total = usdFormat.format(inAmount.value / dolar[0].valor);
+            makeChart(dolar);
         }
         if(currSelect.value === "euro") {
             const euro = await getCurrency("euro");
-            total = inAmount.value / euro[0].valor;
+            total = euroFormat.format(inAmount.value / euro[0].valor);
+            makeChart(euro);
         }
 
         out.textContent = String(total);  
     }
+}
+
+function makeChart(currList) {
+    const page = document.querySelector(".chart");
+    const cv = document.createElement("canvas");
+    page.appendChild(cv);
+
+    const config = {
+        type: "line",
+        data: {
+            labels: currList.map(row => row.fecha),
+            datasets: [
+                {
+                    label: "Valor los ultimos 10 dias",
+                    data: currList.map(row => row.valor)
+                }
+            ]
+        }
+    }
+    new Chart(cv, config);
 }
