@@ -9,6 +9,7 @@ const euroFormat = new Intl.NumberFormat(
         currency: "EUR"
     }
 );
+
 const btn = document.querySelector(".btn");
 btn.addEventListener("click",render);
 
@@ -43,6 +44,9 @@ async function render() {
 
 function makeChart(currList) {
     const page = document.querySelector(".chart");
+    if (page.childNodes.length != 0) {
+        page.removeChild(page.firstChild);
+    }
     const cv = document.createElement("canvas");
     page.appendChild(cv);
 
@@ -58,5 +62,7 @@ function makeChart(currList) {
             ]
         }
     }
-    new Chart(cv, config);
+    const currChart = new Chart(cv, config);
+    console.log(currChart.id);
+
 }

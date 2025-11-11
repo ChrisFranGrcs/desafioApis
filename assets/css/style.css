@@ -1,0 +1,10 @@
+body {
+    background-color: royalblue;
+}
+.card {
+    background-color: navy;
+}
+.chart {
+    width: 600px;
+    height: 450px;
+}
