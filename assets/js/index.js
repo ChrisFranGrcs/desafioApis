@@ -64,6 +64,5 @@ function makeChart(currList) {
         }
     }
     const currChart = new Chart(cv, config);
-    console.log(currChart.id);
 
 }
