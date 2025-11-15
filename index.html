@@ -9,22 +9,26 @@
 
     <title>Conversion de monedas</title>
 </head>
-<body>
-    <h1>Conversor de monedas Nacional</h1>
-    <div class="card">
-        <label>Pesos CLP
-            <input type="text" class="amount" placeholder="Ingrese monto en CLP">
-        </label>
-        <label> Moneda a convertir
-            <select class="currSelect">
-                <option value="dolar">Dolar</option>
-                <option value="euro">Euro</option>
-            </select>
-        </label>
-        <button class="btn">Enviar</button>
-        <div class="out"></div>
-    </div>
-    <div class="chart"></div>
+<body class="cont--dark">
+    <section class="cont">
+        <h1 class="title--dark">Conversor de monedas Nacional</h1>
+        <div class="card card--light">
+            <label>Pesos CLP
+                <input type="text" class="amount" placeholder="Ingrese monto en CLP">
+            </label>
+            <label> Moneda a convertir
+                <select class="currSelect">
+                    <option value="dolar">Dolar</option>
+                    <option value="euro">Euro</option>
+                </select>
+            </label>
+            <button class="btn">Enviar</button>
+            <div class="out"></div>
+        </div>
+
+        <div class="chart"></div>
+    </section>
+    
     <script src="./assets/js/index.js"></script>
 </body>
 </html>

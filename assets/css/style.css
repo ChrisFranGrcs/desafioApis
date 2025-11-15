@@ -1,10 +1,37 @@
-body {
-    background-color: royalblue;
+.cont--dark {
+    background-color: darkslategrey;
+    color: white;
+}
+.cont {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+
+}
+.title {
+    flex: 1;
 }
 .card {
-    background-color: navy;
+    width: 400px;
+    height: 350px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+}
+.card--light {
+    background-color: cadetblue;
+    color: white;
+    border-radius: 15px;
 }
 .chart {
     width: 600px;
     height: 450px;
+    flex: 1;
+}
+.chart--light {
+    background-color: white;
 }

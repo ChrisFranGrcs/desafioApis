@@ -48,6 +48,7 @@ function makeChart(currList) {
         page.removeChild(page.firstChild);
     }
     const cv = document.createElement("canvas");
+    cv.classList="chart--light";
     page.appendChild(cv);
 
     const config = {
